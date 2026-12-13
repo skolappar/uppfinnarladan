@@ -188,18 +188,22 @@
       c.stroke();
     },
     segel(c, r) {
+      // ett segel: en triangel av tyg på en mast (inte en båge)
       c.fillStyle = "#a97c50";
-      rr(c, -r * 0.08, -r * 0.86, r * 0.16, r * 1.72, r * 0.08);
+      rr(c, -r * 0.42, -r * 0.88, r * 0.14, r * 1.76, r * 0.07);
       c.fill();
-      c.fillStyle = "#f7f2e8";
+      c.fillStyle = "#efe2c8";
       c.beginPath();
-      c.moveTo(r * 0.08, -r * 0.8);
-      c.quadraticCurveTo(r * 0.86, -r * 0.1, r * 0.1, r * 0.6);
+      c.moveTo(-r * 0.26, -r * 0.8);
+      c.lineTo(r * 0.66, r * 0.62);
+      c.lineTo(-r * 0.26, r * 0.62);
       c.closePath();
       c.fill();
-      c.strokeStyle = "#d9cfbe";
+      c.strokeStyle = "#a08c6c";
       c.lineWidth = r * 0.06;
+      c.lineJoin = "round";
       c.stroke();
+      linje(c, -r * 0.2, r * 0.1, r * 0.3, r * 0.1, r * 0.04, "#d9cfbe");
     },
     bräda(c, r) {
       c.save();
@@ -218,13 +222,18 @@
       c.restore();
     },
     båt(c, r) {
-      c.fillStyle = "#f7f2e8";
+      linje(c, 0, -r * 0.9, 0, r * 0.14, r * 0.07, "#8a6238");
+      c.fillStyle = "#efe2c8";
       c.beginPath();
-      c.moveTo(0, -r * 0.9);
-      c.lineTo(r * 0.42, r * 0.1);
-      c.lineTo(0, r * 0.1);
+      c.moveTo(r * 0.06, -r * 0.86);
+      c.lineTo(r * 0.62, r * 0.04);
+      c.lineTo(r * 0.06, r * 0.04);
       c.closePath();
       c.fill();
+      c.strokeStyle = "#a08c6c";
+      c.lineWidth = r * 0.05;
+      c.lineJoin = "round";
+      c.stroke();
       c.fillStyle = "#8a6238";
       c.beginPath();
       c.moveTo(-r * 0.86, r * 0.12);
@@ -406,19 +415,17 @@
       c.stroke();
     },
     medar(c, r) {
-      c.strokeStyle = "#8b949e";
-      c.lineWidth = r * 0.16;
-      c.lineCap = "round";
-      c.beginPath();
-      c.moveTo(-r * 0.8, r * 0.32);
-      c.quadraticCurveTo(-r * 0.55, r * 0.62, -r * 0.2, r * 0.6);
-      c.stroke();
-      linje(c, -r * 0.2, r * 0.6, r * 0.82, r * 0.6, r * 0.16, "#8b949e");
-      linje(c, -r * 0.2, r * 0.6, -r * 0.2, -r * 0.1, r * 0.12, "#6b757e");
-      linje(c, r * 0.56, r * 0.6, r * 0.56, -r * 0.1, r * 0.12, "#6b757e");
-      c.fillStyle = "#a97c50";
-      rr(c, -r * 0.28, -r * 0.34, r * 0.9, r * 0.26, r * 0.08);
-      c.fill();
+      // ett par medar: två långa skenor med uppböjd nos (ingen sits)
+      [[-r * 0.14, "#a3abb3"], [r * 0.2, "#8b949e"]].forEach(([dy, f]) => {
+        c.strokeStyle = f;
+        c.lineWidth = r * 0.15;
+        c.lineCap = "round";
+        c.beginPath();
+        c.moveTo(-r * 0.86, dy - r * 0.32);
+        c.quadraticCurveTo(-r * 0.72, dy, -r * 0.4, dy);
+        c.lineTo(r * 0.86, dy);
+        c.stroke();
+      });
     },
     sits(c, r) {
       c.fillStyle = "#b98a58";
@@ -431,21 +438,24 @@
       linje(c, r * 0.6, r * 0.14, r * 0.6, r * 0.6, r * 0.1, "#8a6238");
     },
     spark(c, r) {
+      // en spark: medar, en sits och ett högt handtag bakom sitsen
       c.strokeStyle = "#8b949e";
-      c.lineWidth = r * 0.14;
+      c.lineWidth = r * 0.12;
+      c.lineCap = "round";
       c.beginPath();
-      c.moveTo(-r * 0.78, r * 0.5);
-      c.quadraticCurveTo(-r * 0.5, r * 0.78, -r * 0.16, r * 0.74);
+      c.moveTo(-r * 0.86, r * 0.5);
+      c.quadraticCurveTo(-r * 0.66, r * 0.8, -r * 0.36, r * 0.78);
+      c.lineTo(r * 0.86, r * 0.78);
       c.stroke();
-      linje(c, -r * 0.16, r * 0.74, r * 0.78, r * 0.74, r * 0.14, "#8b949e");
+      linje(c, r * 0.18, r * 0.78, r * 0.18, -r * 0.82, r * 0.09, "#6b757e");
+      linje(c, r * 0.04, -r * 0.82, r * 0.34, -r * 0.82, r * 0.12, "#4a5560");
+      linje(c, -r * 0.5, r * 0.06, -r * 0.5, r * 0.76, r * 0.08, "#6b757e");
       c.fillStyle = "#b98a58";
-      rr(c, -r * 0.5, -r * 0.02, r * 1.0, r * 0.22, r * 0.08);
+      rr(c, -r * 0.66, -r * 0.02, r * 0.88, r * 0.18, r * 0.06);
       c.fill();
       c.fillStyle = "#c96f8f";
-      rr(c, -r * 0.42, -r * 0.26, r * 0.84, r * 0.24, r * 0.1);
+      rr(c, -r * 0.6, -r * 0.2, r * 0.76, r * 0.2, r * 0.08);
       c.fill();
-      linje(c, -r * 0.38, r * 0.18, -r * 0.38, r * 0.72, r * 0.09, "#6b757e");
-      linje(c, r * 0.38, r * 0.18, r * 0.38, r * 0.72, r * 0.09, "#6b757e");
     },
     vinge(c, r) {
       // one wing folded from paper: a rounded top edge and three feathers at the bottom
